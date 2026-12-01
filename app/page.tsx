@@ -134,7 +134,7 @@ export default function HomePage() {
 
         <section className="works inset" id="works" aria-labelledby="works-title">
           <div className="works-heading">
-            <h2 id="works-title">Selected apps<span aria-hidden="true">.</span></h2>
+            <h2 id="works-title">My apps<span aria-hidden="true">.</span></h2>
             <p>For macOS and Windows</p>
           </div>
           <ul className="project-grid">
