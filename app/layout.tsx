@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     default: 'iglakovmaks — digital products',
     template: '%s — iglakovmaks',
   },
-  description: 'The portfolio of iglakovmaks, an independent developer building apps for macOS and Windows.',
+  description: 'Apps for macOS and Windows, plus technical articles and experiments in machine learning by iglakovmaks.',
   openGraph: {
     title: 'iglakovmaks — digital products',
-    description: 'Apps, ideas, and digital products by iglakovmaks.',
+    description: 'Apps and notes on machine learning by iglakovmaks.',
     url: 'https://iglakov.ru',
     siteName: 'iglakovmaks',
     locale: 'en_US',

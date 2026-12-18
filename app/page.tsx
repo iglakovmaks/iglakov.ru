@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { MobileMenu } from './mobile-menu';
+import { Blog } from './blog/blog';
+import { SiteHeader, github, telegram } from './site-header';
 
 const projects = [
   {
@@ -32,16 +33,6 @@ const projects = [
 ];
 
 const email = 'iglakov2008@gmail.com';
-const telegram = 'https://t.me/iglmai';
-const github = 'https://github.com/iglakovmaks';
-const sectionLinks = [
-  { href: '#works', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
-];
-const socialLinks = [
-  { href: github, label: 'GitHub' },
-  { href: telegram, label: 'Telegram' },
-];
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   const titleId = `project-${project.theme}`;
@@ -69,32 +60,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 export default function HomePage() {
   return (
     <div className="sheet" id="top">
-      <header className="site-header inset">
-        <a className="brand" href="#top" aria-label="iglakov.ru, back to top">
-          <span className="brand-mark" aria-hidden="true" />
-          iglakov.ru
-        </a>
-        <nav className="main-nav" aria-label="Main navigation">
-          {sectionLinks.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
-        </nav>
-        <div className="header-socials">
-          {socialLinks.map(({ href, label }) => (
-            <a href={href} key={href} target="_blank" rel="noreferrer">
-              {label} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
-        <MobileMenu>
-          {sectionLinks.map(({ href, label }) => (
-            <a href={href} key={href}>{label} <span aria-hidden="true">↓</span></a>
-          ))}
-          {socialLinks.map(({ href, label }) => (
-            <a href={href} key={href} target="_blank" rel="noreferrer">
-              {label} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </MobileMenu>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero" aria-labelledby="hero-name">
@@ -141,6 +107,8 @@ export default function HomePage() {
             {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
           </ul>
         </section>
+
+        <Blog />
       </main>
 
       <footer className="site-footer" id="contact">

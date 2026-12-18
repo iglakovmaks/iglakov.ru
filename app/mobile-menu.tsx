@@ -34,7 +34,11 @@ export function MobileMenu({ children }: { children: ReactNode }) {
         if (event.key === 'Escape') closeMenu();
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+        // WebKit can blur the summary without focusing the tapped link.
+        // Leave that click to the panel and outside taps to the document listener.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          event.currentTarget.open = false;
+        }
       }}
     >
       <summary ref={toggleRef} aria-label="Navigation menu">

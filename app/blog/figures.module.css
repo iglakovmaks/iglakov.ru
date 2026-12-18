@@ -1,0 +1,69 @@
+.figure {
+  margin: 32px 0;
+  padding: clamp(14px, 2.5cqw, 28px);
+  border: 1px solid #dfe4f2;
+  background: #f7f9ff;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  margin: 18px 0;
+  font: 18px var(--mono);
+  fill: #50566a;
+}
+
+.figure input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.figure figcaption {
+  margin-top: 16px;
+  line-height: 1.55;
+  font-size: 14px;
+  color: #515567;
+}
+
+.values, .switch { display: flex; align-items: center; gap: 8px; }
+
+.values {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.values output {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.switch { align-items: stretch; }
+
+.switch button {
+  flex: 1;
+  background: white;
+  padding: 8px 4px;
+  min-height: 44px;
+  font: 640 14px/1.3 Inter, sans-serif;
+  letter-spacing: -.018em;
+  color: var(--accent);
+  border: 1px solid #c8cee3;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.switch button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.switch button:hover { border-color: var(--accent); }

@@ -1,0 +1,72 @@
+.card {
+  position: relative;
+  height: 100%;
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cover { overflow: hidden; }
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story h3 {
+  margin: 14px 0 0;
+  font-size: clamp(20px, 2.12cqw, 34px);
+  letter-spacing: -.042em;
+  font-weight: 720;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+
+.story p {
+  margin: 11px 0 24px;
+  color: var(--muted);
+  font-size: clamp(14px, 1.07cqw, 17px);
+  line-height: 1.5;
+}
+
+.read, .source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  font-size: 13px;
+  font-weight: 660;
+}
+
+.read {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.source {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding-left: 12px;
+}
+
+.read span { font-size: 18px; }
+.source span { color: var(--accent); }
+.source:hover, .story:is(:hover, :focus-visible) h3 { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover img, .read span { transition: transform .6s var(--ease-out); }
+  .story:is(:hover, :focus-visible) img { transform: scale(1.05); }
+  .story:is(:hover, :focus-visible) .read span { transform: translateX(5px); }
+}
+
+@media (max-width: 760px) {
+  .list { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .story h3 { font-size: clamp(24px, 5.7cqw, 32px); }
+  .story p { margin-bottom: 16px; }
+}
