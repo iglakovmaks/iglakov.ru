@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Blog } from './blog/blog';
+import { PortraitOrbits } from './portrait-orbits';
 import { SiteHeader, github, telegram } from './site-header';
 
 const projects = [
@@ -74,14 +75,17 @@ export default function HomePage() {
               </a>
             </div>
 
-            <Image
-              src="/assets/portrait.webp"
-              alt="The iglakovmaks avatar behind a laptop"
-              width={600}
-              height={827}
-              loading="eager"
-              className="portrait"
-            />
+            <div className="portrait-frame">
+              <PortraitOrbits />
+              <Image
+                src="/assets/portrait.webp"
+                alt="The iglakovmaks avatar behind a laptop"
+                width={600}
+                height={827}
+                loading="eager"
+                className="portrait"
+              />
+            </div>
 
             <nav className="hero-index" aria-label="Project shortcuts">
               <p className="eyebrow">My apps</p>

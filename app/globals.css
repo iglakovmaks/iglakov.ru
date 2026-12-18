@@ -250,6 +250,7 @@ a { color: inherit; text-decoration: none; }
 
 .hero {
   --portrait-width: clamp(200px, 22.5cqw, 360px);
+  --index-width: 195px;
   overflow: clip;
   padding-top: clamp(26px, 3.2cqw, 54px);
   padding-bottom: clamp(40px, 5.5cqw, 88px);
@@ -318,16 +319,35 @@ a { color: inherit; text-decoration: none; }
 .hero-index a:is(:hover, :focus-visible) span,
 .contact-links a:is(:hover, :focus-visible) span { transform: translate(2px, -2px); }
 
-.portrait {
-  display: block;
+.portrait-frame {
+  position: relative;
+  isolation: isolate;
   width: var(--portrait-width);
   max-width: 100%;
+}
+
+.portrait-orbits {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 52%;
+  /* Keep the tracks clear of the two text columns on small laptops. */
+  width: min(48cqw, 100cqw - 2 * (var(--gutter) + var(--index-width) + 6px));
+  height: 96%;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
   height: auto;
   filter: drop-shadow(0 12px 14px rgb(16 19 33 / 13%));
   mask-image: linear-gradient(to bottom, #000 calc(100% - 11px), transparent 100%);
 }
 
-.hero-index { width: min(100%, 195px); justify-self: end; }
+.hero-index { width: min(100%, var(--index-width)); justify-self: end; }
 .hero-index ul, .project-grid, .contact-links { margin: 0; padding: 0; list-style: none; }
 .hero-index ul { margin-top: 12px; }
 
@@ -581,7 +601,8 @@ a { color: inherit; text-decoration: none; }
     gap: 28px;
     margin-top: -4.9cqw;
   }
-  .portrait { grid-row: 1; }
+  .portrait-frame { grid-row: 1; }
+  .portrait-orbits { width: min(96cqw, 210%); }
   .hero-intro { margin-top: 0; text-align: center; }
   .hero-description {
     max-width: 18ch;
@@ -604,7 +625,8 @@ a { color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .wordmark { animation: rise-in .8s var(--ease-out) both; }
-  .portrait { animation: rise-in 1s .12s var(--ease-out) both; }
+  .portrait-frame { animation: rise-in 1s .12s var(--ease-out) backwards; }
+  .portrait-orbits { animation: orbits-in 1.4s .2s var(--ease-out) backwards; }
   .hero-intro, .hero-index { animation: rise-in .85s .26s var(--ease-out) both; }
   @media (max-width: 700px) {
     .sheet:has(.mobile-menu[open])::after { animation: menu-backdrop-in .35s ease-out both; }
@@ -620,6 +642,11 @@ a { color: inherit; text-decoration: none; }
 @keyframes menu-backdrop-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes orbits-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.72) rotate(-12deg); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
 }
 
 @keyframes rise-in {
