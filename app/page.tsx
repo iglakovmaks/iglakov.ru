@@ -32,7 +32,7 @@ const projects = [
   },
 ];
 
-const email = 'iglakov2008@gmail.com';
+const email = 'iglakmi@gmail.com';
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   const titleId = `project-${project.theme}`;
@@ -67,10 +67,10 @@ export default function HomePage() {
           <h1 className="wordmark" id="hero-name">iglakovmaks</h1>
           <div className="hero-content inset">
             <div className="hero-intro">
-              <p className="eyebrow">Independent developer</p>
-              <p className="hero-description">I build apps for everyday tasks.</p>
+              <p className="eyebrow">IT student</p>
+              <p className="hero-description">I build software and explore machine learning.</p>
               <a className="text-link" href="#works">
-                Explore projects <span aria-hidden="true">↓</span>
+                View projects <span aria-hidden="true">↓</span>
               </a>
             </div>
 
@@ -115,9 +115,9 @@ export default function HomePage() {
         <div className="contact inset">
           <div className="contact-intro">
             <h2>Let’s talk.</h2>
-            <p>Get in touch about app development or collaborations.</p>
-            <a className="contact-button" href={`mailto:${email}?subject=Application%20development`}>
-              Tell me about your project <span aria-hidden="true">↗</span>
+            <p>Have a question about my work or an idea for a project?</p>
+            <a className="contact-button" href={`mailto:${email}`}>
+              Send me an email <span aria-hidden="true">↗</span>
             </a>
           </div>
           <ul className="contact-links">
